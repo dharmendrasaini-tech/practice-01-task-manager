@@ -1,11 +1,9 @@
 from fastapi import FastAPI
+from app.routers.health import router
 
 app = FastAPI(title="Task Manager API")
 
-#health endpoint
-@app.get("/health")
-def health_check():
-    return {"status": "ok"}
+app.include_router(router)
 
 
 
